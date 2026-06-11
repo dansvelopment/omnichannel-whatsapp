@@ -17,9 +17,15 @@ RUN apk add --no-cache \
 ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true \
     PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
 
+# Salin package.json dan instal dependensi di dalam Docker saat proses build
+COPY package*.json ./
+RUN npm install
+
+# Salin sisa source code ke dalam container
+COPY . .
+
 # Ekspos port default microservice
 EXPOSE 3000
 
-# Untuk tahap development awal ini, kita tahan container agar tidak mati
-# (karena kita belum menulis kode Node.js apa pun)
-CMD ["tail", "-f", "/dev/null"]
+# Jalankan aplikasi microservice Node.js
+CMD ["npm", "start"]
